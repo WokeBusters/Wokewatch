@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus — Woke Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.hb{display:grid;grid-template-columns:210px 1fr 90px;align-items:center;gap:10px;font-family:var(--display);font-size:14px;padding:3px 0}
+@media (max-width:640px){.hb{grid-template-columns:120px 1fr 70px}}
+.hb .t{height:18px;background:#EDEFF2;position:relative}
+.hb .t i{position:absolute;left:0;top:0;bottom:0}
+.hb b{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.hb.low .t i{background:#E0401B} .hb.high .t i{background:#0F6E68} .hb.mid .t i{background:#C5CBD3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.stack{display:flex;height:44px;border:1px solid var(--ink);margin:10px 0 6px}
+.stack div{font-family:var(--display);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.panel{border:1px solid var(--line);border-top:5px solid var(--ink);padding:16px 18px;background:#fff}
+.panel.hl{outline:3px solid var(--hot);outline-offset:2px}
+.panel h3{margin:0 0 6px;font-family:var(--display);font-stretch:80%;font-weight:800;font-size:22px;line-height:1.1;color:var(--ink)}
+.src{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:10px}
+.src a{color:var(--faint)}
+.why{background:var(--ink);background-image:var(--dots-light);background-size:7px 7px;color:#fff;border-color:var(--ink)!important;border-top-color:var(--hot)!important}
+.why .kicker{color:#FFD21F}
+.atabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid var(--ink);margin:6px 0 16px}
+@media (max-width:600px){.atabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.atabs button{flex:none}}
+.atabs button{background:#fff;border:1px solid var(--line);border-bottom:0;color:var(--ink);font:700 15px var(--display);font-stretch:90%;text-transform:uppercase;letter-spacing:.03em;padding:11px 16px;min-height:46px;cursor:pointer;margin-right:4px;border:2px solid var(--ink);border-bottom:0}
+.atabs button:hover{background:var(--hi)}
+.atabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1050px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}}
+.tpanel .panel{padding:12px 14px}
+.tpanel .panel h3{font-size:17px}
+.tpanel .hb{grid-template-columns:130px 1fr 66px;font-size:13px;padding:2px 0}
+.tpanel .hb .t{height:13px}
+.tpanel p{font-size:13px}
+.tcards{margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1050px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tcards .card .fig{font-size:28px}
+.why h3{margin:4px 0 6px;font-family:var(--display);font-stretch:78%;font-size:18px;color:#fff}
+.why p{margin:6px 0 0;color:#E2E5E9}
+.hb.me .t i{outline:2px solid var(--hot);outline-offset:1px}.hb.me span:first-child{color:var(--hot-ink);font-weight:800}
+.rtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.rtab th{text-align:right;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;padding:3px 4px;border-bottom:2px solid var(--ink)}.rtab th:first-child,.rtab td:first-child{text-align:left}.rtab td{text-align:right;padding:4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rtab tr.me td{color:var(--hot-ink);font-weight:800}
+.roi{border-top-color:var(--hot);display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;align-items:start}
+@media (max-width:900px){.roi{grid-template-columns:1fr}}
+.roi .good{border-left:5px solid #0F6E68;padding:8px 12px;background:#E3F0EE}.roi .bad{border-left:5px solid #E0401B;padding:6px 12px;background:#FCE9E4}
+.roi .good b,.roi .bad b{display:block;font-family:var(--display);font-stretch:78%;font-size:17px}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<main>
+  <div class="page-head pad"><div class="wrap">
+    <div class="kicker">Campus</div>
+    <h1 class="page-title">One viewpoint on campus, and what it costs students</h1>
+    <p class="lede">Who teaches at the top universities, how freely students can speak, how admissions changed after racial preferences were struck down, and which degrees pay.</p>
+    <div id="geoNote"></div>
+  </div></div>
+  <section class="pad" style="padding-bottom:36px"><div class="wrap">
+    <div class="tpanel" data-p="culture">
+      <div class="tgrid">
+        <div class="panel why" id="indocNote"></div>
+        <div class="panel" id="faculty"></div>
+        <div class="panel" id="speech"></div>
+        <div class="panel" id="classRace"></div>
+        <div class="panel" id="degrees"></div>
+        <div class="panel" id="pay"></div>
+      </div>
+      <div class="panel roi" id="roi" style="margin-top:14px"></div>
+    </div>
+  </div></section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="data/wokewatch-data.js"></script>
+<script src="assets/common.js?v=2"></script>
+<script>
+(function(){
+  var R=window.WOKEWATCH; R.chrome('academia.html'); var A=R.data.academia, e=R.esc;
+  function src(u,n){ return '<div class="src">Source: <a href="'+e(u)+'" target="_blank" rel="noopener">'+e(n)+'</a></div>'; }
+  function hbars(list,max,fmt,cls){ return list.map(function(x){ var c=typeof cls==='function'?cls(x):cls||'high'; return '<div class="hb '+c+'"><span>'+e(x[0])+'</span><span class="t"><i style="width:'+(x[1]/max*100).toFixed(1)+'%"></i></span><b>'+fmt(x[1])+'</b></div>'; }).join(''); }
+  var T=A.top, M=A.majors, FS=T.free_speech;
+  var ST={'Carnegie Mellon':'PA','Columbia':'NY','MIT':'MA','Harvard':'MA','Yale':'CT','Princeton':'NJ','Penn':'PA','Stanford':'CA','Dartmouth':'NH','Brown':'RI','Cornell':'NY','NYU':'NY','Carnegie Mellon University':'PA','Barnard College':'NY','Columbia University':'NY','Northeastern University':'MA','New York University':'NY'};
+  function stOf(n){ if(ST[n]) return ST[n]; for(var k in ST){ if(n.indexOf(k)===0) return ST[k]; } return ''; }
+  var geo='US';
+  function mine(n){ return geo!=='US' && stOf(n)===geo; }
+  function renderGeo(){
+    document.getElementById('speech').innerHTML='<div class="kicker">Free speech rankings, '+e(FS.report.match(/\d{4}/)[0])+'</div><h3>Four Ivy League schools rank in the bottom 31 of '+FS.schools_ranked+'</h3>'+
+      hbars(Object.keys(FS.ivy_ranks).map(function(k){return [k,FS.ivy_ranks[k]];}).sort(function(a,b){return b[1]-a[1];}),FS.schools_ranked,function(v){return '#'+v;},function(x){return (x[1]>200?'low':x[1]>100?'mid':'high')+(mine(x[0])?' me':'');})+
+      '<p style="font-size:13px;color:var(--muted)">Ivy League ranks; longer bar is worse. Nationwide, '+FS.national_stats.shouting_down_acceptable_at_least_rarely_pct+'% of students say shouting down a speaker is acceptable at least rarely, and '+FS.national_stats.violence_acceptable_at_least_rarely_pct+'% say the same of violence.</p>'+src(FS.source,'FIRE College Free Speech Rankings');
+    var cr=T.class_race.filter(function(c){ return c.white_pct!=null || c.intl_pct!=null; });
+    function pc(x){ return x==null?'–':Math.round(x)+'%'; }
+    document.getElementById('classRace').innerHTML='<div class="kicker">Freshman class entering 2025, by race</div><h3>The first classes after the Supreme Court banned racial preferences</h3>'+
+      '<table class="rtab"><thead><tr><th>School</th><th>Asian</th><th>Black</th><th>Hispanic</th><th>White</th><th>Foreign</th></tr></thead><tbody>'+
+      cr.map(function(c){ return '<tr'+(mine(c.school)?' class="me"':'')+'><td>'+e(c.school)+'</td><td>'+pc(c.asian_pct)+'</td><td>'+pc(c.black_pct)+'</td><td>'+pc(c.hispanic_pct)+'</td><td>'+pc(c.white_pct)+'</td><td>'+pc(c.intl_pct)+'</td></tr>'; }).join('')+'</tbody></table>'+
+      '<p style="font-size:12px;color:var(--muted)">Schools report differently; at Yale, Columbia and Stanford students can pick more than one race, so rows can add up to more than 100%. Harvard does not publish a white share.</p>'+
+      '<div class="src">Sources: '+cr.map(function(c){ return '<a href="'+e(c.source)+'" target="_blank" rel="noopener">'+e(c.school)+'</a>'; }).join(' · ')+'</div>';
+    var hits=Object.keys(FS.ivy_ranks).concat(T.class_race.map(function(c){return c.school;})).filter(function(n){return stOf(n)===geo;});
+    document.getElementById('geoNote').innerHTML = geo==='US' ? '' : hits.length ? R.badge(true,'Schools in '+R.STATES[geo]+' highlighted') : R.badge(false,'None of the schools shown are in '+R.STATES[geo]+'; school-level data for every state comes next (federal IPEDS records)');
+  }
+  var FA=T.faculty, L16=FA[1], L18=FA[0], HE=FA[2], YB=FA[4];
+  function ratio(s){ return parseFloat(s); }
+  document.getElementById('faculty').innerHTML='<div class="kicker">Professors’ politics</div><h3>About 11 Democrats for every Republican</h3>'+
+    '<p style="font-size:13px;color:var(--muted);margin:0 0 6px">Registered Democrats per Republican:</p>'+
+    hbars([['Historians, 40 top universities',ratio(L16.by_field.history)],['Journalism professors',ratio(L16.by_field.journalism_communications)],['Psychologists',ratio(L16.by_field.psychology)],['All five fields, 40 top universities',ratio(L16.dem_rep_ratio)],['51 top liberal arts colleges',ratio(L18.dem_rep_ratio)]],35,function(v){return v+' : 1';},'low')+
+    '<p style="font-size:13px;color:var(--muted)">39% of top liberal arts colleges had effectively no Republican professors. Yale, 2025: '+YB.dem_pct+'% of faculty registered Democrats, '+YB.rep_pct+'% Republicans; '+e(YB.departments_with_zero_republicans)+' departments had none.</p>'+
+    '<div class="src">Sources: <a href="'+e(L16.source)+'">Econ Journal Watch 2016</a> · <a href="'+e(L18.source)+'">Academic Questions 2018</a> · <a href="'+e(YB.source)+'">Buckley Institute 2025</a></div>';
+  document.getElementById('indocNote').innerHTML='<div class="kicker">What it adds up to</div><h3>One viewpoint, little room to answer</h3>'+
+    '<p>Professors at leading universities lean left by about 11 to 1, and in history the ratio passes 30 to 1.</p>'+
+    '<p>Across the country, 71% of students say shouting down a speaker is acceptable at least rarely, and most hold back their views in class.</p>'+
+    '<p>Nationwide, '+HE.liberal_or_far_left_pct+'% of faculty call themselves liberal or far left, against '+(HE.conservative_pct+HE.far_right_pct).toFixed(1)+'% conservative or far right.</p>'+
+    '<div class="src" style="color:#C5CBD3"><a style="color:#C5CBD3" href="'+e(HE.source)+'">UCLA HERI faculty survey</a> · other figures in the panels on this tab.</div>';
+  document.getElementById('degrees').innerHTML='<div class="kicker">Bachelor’s degrees awarded, 2020–21</div><h3>17 engineering degrees for every gender or ethnic studies degree</h3>'+
+    hbars(M.degrees_2020_21.filter(function(d){ return ['Engineering','Computer science','Psychology','Visual and performing arts','English','Area, ethnic, cultural and gender studies'].indexOf(d[0])>-1; }),130000,function(v){return R.fmt(v,0);},function(x){ return /Engineering|Computer/.test(x[0])?'high':'low'; })+src(M.degrees_source,M.degrees_source_name);
+  var early=M.early_career_pay.slice().sort(function(a,b){return b[1]-a[1];});
+  document.getElementById('pay').innerHTML='<div class="kicker">Early-career median pay by major</div><h3>Engineers start at about double</h3>'+
+    hbars(early,85000,function(v){return '$'+R.fmt(v/1000,1)+'K';},function(x){return x[1]>=70000?'high':'low';})+src(M.pay_source,M.pay_source_name);
+  var O=M.roi;
+  document.getElementById('roi').innerHTML='<div><div class="kicker">Is college worth it?</div><h3 style="font-size:22px">College pays. Weak degrees don’t.</h3><p style="font-size:14px;margin:6px 0 0">'+O.bachelors_negative_pct+'% of bachelor’s programs leave students worse off than not going at all. The losses are concentrated in a few fields; the strongest degrees return more than half a million dollars over a career.</p>'+src(O.source,O.source_name+' ('+R.fmt(O.programs,0)+' programs)')+'</div>'+
+    '<div class="good"><span class="kicker" style="color:#0B5F5A">Pays off</span><b>'+e(O.high_fields)+'</b><p style="margin:4px 0 0;font-size:14px">'+e(O.high_roi)+'</p></div>'+
+    '<div class="bad"><span class="kicker">Rarely pays off</span><b>'+e(O.low_fields)+'</b><p style="margin:4px 0 0;font-size:14px">'+e(O.low_roi)+'</p></div>';
+  R.onGeo(function(g){ geo=g; renderGeo(); });
+})();
+</script>
+</body>
+</html>

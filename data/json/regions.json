@@ -1,0 +1,124 @@
+{
+ "_meta": {
+  "notes": "Regions for the region picker. Region codes: US, CAN, AUS, NZL, EU27 and ISO 3166 alpha-3 codes for EU countries. Every item needs a source link."
+ },
+ "regions": [
+  {
+   "code": "US",
+   "name": "United States"
+  },
+  {
+   "code": "CAN",
+   "name": "Canada"
+  },
+  {
+   "code": "AUS",
+   "name": "Australia"
+  },
+  {
+   "code": "NZL",
+   "name": "New Zealand"
+  },
+  {
+   "code": "EU27",
+   "name": "European Union"
+  }
+ ],
+ "eu_countries": [
+  {
+   "code": "DEU",
+   "name": "Germany"
+  },
+  {
+   "code": "FRA",
+   "name": "France"
+  },
+  {
+   "code": "ITA",
+   "name": "Italy"
+  },
+  {
+   "code": "ESP",
+   "name": "Spain"
+  },
+  {
+   "code": "NLD",
+   "name": "Netherlands"
+  },
+  {
+   "code": "SWE",
+   "name": "Sweden"
+  },
+  {
+   "code": "FIN",
+   "name": "Finland"
+  },
+  {
+   "code": "POL",
+   "name": "Poland"
+  },
+  {
+   "code": "IRL",
+   "name": "Ireland"
+  }
+ ],
+ "items": [
+  {
+   "region": "CAN",
+   "area": "gender",
+   "date": "2024-12",
+   "title": "Alberta bars puberty blockers and hormones under 16",
+   "text": "Alberta's Health Statutes Amendment Act stops doctors from starting puberty blockers or hormone therapy for gender dysphoria in patients under 16.",
+   "source_name": "CBC News",
+   "source_url": "https://www.cbc.ca/1.7400669",
+   "retrieved": "2026-11-18"
+  },
+  {
+   "region": "CAN",
+   "area": "gender",
+   "date": "2025-12-19",
+   "title": "Court lifts the injunction",
+   "text": "After the province invoked the notwithstanding clause, a judge granted Alberta's appeal and lifted the injunction that had paused the law.",
+   "source_name": "CTV News / The Canadian Press",
+   "source_url": "https://www.ctvnews.ca/edmonton/article/court-lifts-injunction-on-trans-law-after-alberta-uses-notwithstanding-clause/",
+   "retrieved": "2026-11-18"
+  },
+  {
+   "region": "AUS",
+   "area": "gender",
+   "date": "2025-01-28",
+   "title": "Queensland pauses new hormone treatment for minors",
+   "text": "Queensland Health paused new patients under 18 from starting puberty blockers or cross-sex hormones in its facilities, pending an independent review. Existing patients were exempt.",
+   "source_name": "Queensland Government media statement",
+   "source_url": "https://statements.qld.gov.au/statements/101903",
+   "retrieved": "2026-11-18"
+  },
+  {
+   "region": "NZL",
+   "area": "gender",
+   "date": "2025-11-19",
+   "title": "Government halts new puberty-blocker prescriptions",
+   "text": "The government moved to stop new prescriptions of puberty blockers for gender dysphoria in young people, citing the UK's approach.",
+   "source_name": "RNZ",
+   "source_url": "https://www.rnz.co.nz/news/national/579385/govt-halts-new-puberty-blockers-prescriptions-for-gender-affirming-care",
+   "retrieved": "2026-11-18"
+  },
+  {
+   "region": "NZL",
+   "area": "gender",
+   "date": "2026-10-21",
+   "title": "High Court rules the restriction unlawful",
+   "text": "The High Court found the regulations unlawful over inadequate consultation and discrimination. The Health Minister said he would take advice on next steps.",
+   "source_name": "The Spinoff",
+   "source_url": "https://thespinoff.co.nz/politics/22-10-2026/high-court-overturns-puberty-blocker-restrictions",
+   "retrieved": "2026-11-18"
+  }
+ ],
+ "not_yet_covered": [
+  "Campus figures (faculty viewpoint, speech climate) outside the US",
+  "Crime and bail-reform figures outside the US",
+  "DEI training and corporate-boycott figures outside the US",
+  "An EU-wide news-trust figure from the same survey (the Reuters survey reports by country only)",
+  "EU countries other than the nine listed"
+ ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woke Watch share cards</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+/* Share-image template. One card = one overview tile, drawn at the exact pixel size of each format.
+   card.html#<tile>-<format> shows one card alone (for screenshots); card.html alone shows them all.
+   Formats: square 1080x1080, portrait 1080x1350, story 1080x1920, link 1200x630. */
+body{background:var(--marble)}
+.sc{position:relative;background:var(--white);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;font-family:var(--serif)}
+.sc.square{width:1080px;height:1080px}
+.sc.portrait{width:1080px;height:1350px}
+.sc.story{width:1080px;height:1920px}
+.sc.link{width:1200px;height:630px}
+.sc-top{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 64px}
+.sc-brand{display:flex;align-items:center;gap:18px;font-family:var(--display);font-stretch:72%;font-weight:900;font-size:52px;line-height:1;text-transform:uppercase}
+.sc-brand .b{background:var(--hi);color:var(--ink);padding:0 .1em}
+.sc-brand svg{width:56px;height:56px;color:var(--hi)}
+.sc-k{font-family:var(--mono);font-weight:600;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--hi)}
+.sc-body{flex:1;display:flex;flex-direction:column;padding:56px 64px 40px;background-image:var(--dots);background-size:12px 12px;background-position:0 0}
+.sc-body>*{background:var(--white)}
+.sc-fig{align-self:flex-start;font-family:var(--display);font-stretch:66%;font-weight:900;font-size:280px;line-height:.86;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--ink);padding:10px 14px 0 0}
+.sc.hot .sc-fig{color:var(--hot)}
+.sc-cap{font-size:46px;line-height:1.28;color:var(--ink);max-width:920px;margin-top:22px;padding:4px 10px 6px 0}
+.sc-viz{margin-top:auto;padding:24px 0 6px}
+.sc-viz svg{display:block;width:100%;height:auto}
+.sc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:26px 64px 38px;border-top:4px solid var(--ink);font-family:var(--mono);font-size:23px;line-height:1.4;color:var(--ink-2)}
+.sc-foot b{font-weight:600;color:var(--ink)}
+.sc-url{font-family:var(--display);font-weight:800;font-size:28px;color:var(--ink);white-space:nowrap}
+.sc-tape{height:18px;background:var(--tape);flex:none}
+/* story: more air, bigger caption */
+.sc.story .sc-body{padding-top:120px}
+.sc.story .sc-fig{font-size:340px}
+.sc.story .sc-cap{font-size:54px}
+/* link preview: figure and caption side by side, no chart */
+.sc.link .sc-top{padding:22px 44px}
+.sc.link .sc-brand{font-size:38px}
+.sc.link .sc-brand svg{width:40px;height:40px}
+.sc.link .sc-k{font-size:20px}
+.sc.link .sc-body{flex-direction:row;align-items:center;gap:40px;padding:30px 44px}
+.sc.link .sc-fig{font-size:190px;flex:none;max-width:560px}
+.sc.link .sc-cap{font-size:36px;margin:0}
+.sc.link .sc-viz{display:none}
+.sc.link .sc-foot{padding:16px 44px 22px;font-size:18px}
+.sc.link .sc-url{font-size:22px}
+
+/* gallery view */
+.gal{padding-block:28px 48px}
+.gal h1{font-family:var(--display);font-stretch:72%;font-weight:900;font-size:clamp(34px,5vw,56px);line-height:1;margin:10px 0 8px;text-transform:uppercase}
+.gal p{max-width:700px;color:var(--ink-2);margin:0 0 18px}
+.fmt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.fmt button{background:var(--white);border:2px solid var(--ink);color:var(--ink);font:700 14px var(--display);text-transform:uppercase;letter-spacing:.03em;padding:8px 14px;min-height:42px;cursor:pointer}
+.fmt button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw),1fr));gap:22px}
+.thumb{display:flex;flex-direction:column;gap:8px;min-width:0}
+.thumb .frame{width:var(--tw);height:var(--th);overflow:hidden;box-shadow:0 0 0 1px var(--line);max-width:100%}
+.thumb .frame .sc{transform:scale(var(--k));transform-origin:0 0}
+.thumb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.thumb-row>a{font-family:var(--mono);font-size:12px}
+body.solo{background:var(--white);margin:0}
+body.solo .sc{transform-origin:0 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#C5CBD3"/><line x1="0" y1="0" x2="0" y2="4" stroke="#15171C" stroke-width="2"/></pattern>
+</defs></svg>
+<div id="root"></div>
+<script src="data/wokewatch-data.js"></script>
+<script src="assets/common.js?v=2"></script>
+<script src="assets/tiles.js?v=2"></script>
+<script>
+(function(){
+  var R=window.WOKEWATCH, T=R.TILES, S=R.SOURCES, esc=R.esc;
+  var SITE='shantanusinhparmar.com/woke-watch';
+  var SIZE={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],link:[1200,630]};
+  var NAMES={square:'Square 1:1',portrait:'Portrait 4:5',story:'Story 9:16',link:'Link preview'};
+  var EYE='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 16C6 9.8 10.6 6.8 16 6.8S26 9.8 29.5 16C26 22.2 21.4 25.2 16 25.2S6 22.2 2.5 16Z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>';
+  var AREA={campus:'Campus',work:'Work',gender:'Gender',crime:'Crime',media:'Media'};
+  function srcName(x){ var k=x.src&&x.src[0]; if(!k||!S[k]) return ''; return S[k][0].split(':')[0]; }
+  function card(x,f){
+    var hot=/^[−+-]/.test(x.fig)||/RED|E0401B/.test(String(x.viz()).slice(0,400));
+    return '<div class="sc '+f+(hot?' hot':'')+'" role="img" aria-label="'+esc(x.k+': '+x.fig+'. '+x.cap)+'">'+
+      '<div class="sc-top"><div class="sc-brand">'+EYE+'<span>Woke <span class="b">Watch</span></span></div><div class="sc-k">'+esc(AREA[x.area]||'')+' · '+esc(x.k)+'</div></div>'+
+      '<div class="sc-body"><div class="sc-fig">'+esc(x.fig)+'</div><div class="sc-cap">'+esc(x.cap)+'</div><div class="sc-viz">'+x.viz()+'</div></div>'+
+      '<div class="sc-foot"><span><b>Source:</b> '+esc(srcName(x))+'</span><span class="sc-url">'+SITE+'</span></div>'+
+      '<div class="sc-tape"></div></div>';
+  }
+  var root=document.getElementById('root');
+  var h=(location.hash||'').replace('#',''), m=h.match(/^(.+)-(square|portrait|story|link)$/);
+  var byId={}; T.forEach(function(x){ byId[x.id]=x; });
+  if(m && byId[m[1]]){
+    document.body.className='solo';
+    root.innerHTML=card(byId[m[1]],m[2]);
+    var el=root.firstChild, w=SIZE[m[2]][0];
+    function fit(){ var k=Math.min(1,window.innerWidth/w); el.style.transform=k<1?'scale('+k+')':''; }
+    fit(); window.addEventListener('resize',fit);
+    return;
+  }
+  var cur='portrait';
+  function gallery(){
+    var sz=SIZE[cur], tw=Math.min(sz[0]*0.32,340), k=tw/sz[0];
+    root.innerHTML='<div class="gal pad"><div class="wrap"><div class="kicker">Share images</div><h1>Every finding, ready to post</h1>'+
+      '<p>The template the share images are drawn from. To share a finding, use the share button on its tile on the overview.</p>'+
+      '<div class="fmt" role="group" aria-label="Format">'+Object.keys(SIZE).map(function(f){ return '<button type="button" data-f="'+f+'" aria-pressed="'+(f===cur)+'">'+NAMES[f]+'</button>'; }).join('')+'</div>'+
+      '<div class="thumbs" style="--tw:'+tw+'px;--th:'+(sz[1]*k)+'px;--k:'+k+'">'+T.map(function(x){
+        return '<div class="thumb"><div class="frame">'+card(x,cur)+'</div><div class="thumb-row"><a href="#'+x.id+'-'+cur+'" target="_blank" rel="noopener">'+esc(x.k)+' · '+sz[0]+'×'+sz[1]+'</a>'+'</div></div>';
+      }).join('')+'</div></div></div>';
+    root.querySelectorAll('.fmt button').forEach(function(b){ b.onclick=function(){ cur=b.getAttribute('data-f'); gallery(); }; });
+  }
+  gallery();
+  window.addEventListener('hashchange',function(){ location.reload(); });
+})();
+</script>
+</body>
+</html>

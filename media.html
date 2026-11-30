@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media &amp; Business — Woke Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.media-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card .other{margin-top:10px;padding:10px 12px;background:var(--marble);border-left:3px solid var(--faint);font-size:13px;line-height:1.5;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<main>
+  <div class="page-head pad"><div class="wrap">
+    <div class="kicker">Media &amp; Business</div>
+    <h1 class="page-title">Newsrooms that stopped looking like their readers, and customers who walked</h1>
+    <p class="lede">Trust in the news, who works in it, what happened when one op-ed crossed the line, and what two of America&rsquo;s biggest brands paid for campaigns their customers rejected. Each card ends with the strongest counterpoint we found.</p>
+  </div></div>
+
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">The news</h2>
+    <div class="cards media-grid" id="newsCards"></div>
+  </div></section>
+
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">Business</h2>
+    <div class="cards media-grid" id="bizCards"></div>
+  </div></section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="data/wokewatch-data.js"></script>
+<script src="assets/common.js?v=2"></script>
+<script>
+(function(){
+  var R=window.WOKEWATCH; R.chrome('media.html');
+  function card(c){
+    var s=c.row ? R.src(c.row) : '<a href="'+R.esc(c.url)+'" target="_blank" rel="noopener">'+R.esc(c.name)+'</a>';
+    return '<div class="card"><div class="fig">'+R.esc(c.fig)+'</div><div class="cap">'+R.esc(c.cap)+'</div>'+(c.viz||'')+
+      (c.other?'<div class="other"><b>The other side:</b> '+R.esc(c.other)+'</div>':'')+'<div class="src">Source: '+s+'</div></div>';
+  }
+  var t72=R.row('media_trust','US','1972'), t25=R.row('media_trust','US','2025');
+  var jr=['1971','2002','2013','2022'].map(function(y){ return R.row('journalists_republican','US',y); });
+  var bud=R.latest('abinbev_us_revenue_change'), tgt=R.latest('target_comp_sales_change');
+  document.getElementById('newsCards').innerHTML=[
+    {fig:t25.value+'%',cap:'Of Americans trust the mass media a great deal or a fair amount (Gallup, 2025), a record low for the third year running. In 1972 it was '+t72.value+'%. Republicans 8%, independents 27%, Democrats 51%.',
+     viz:R.bars([t72.value,t25.value],['1972','2025'],['#8B95A1','#E0401B'],70,[t72.value+'%',t25.value+'%']),
+     other:'Trust has been falling for five decades and across the spectrum, so newsroom ideology is one cause among several.',row:t25},
+    {fig:jr[3].value+'%',cap:'Of U.S. journalists identify as Republicans (Syracuse Newhouse survey of 1,600 journalists, 2022), down from '+jr[0].value+'% in 1971. 36.4% identify as Democrats and 51.7% as independents.',
+     viz:R.bars(jr.map(function(r){return r.value;}),jr.map(function(r){return r.period;}),['#8B95A1','#8B95A1','#8B95A1','#E0401B'],27,jr.map(function(r){return r.value+'%';})),
+     other:'Most journalists call themselves independents, and party identity alone does not prove biased coverage.',row:jr[3]},
+    {fig:'4 days',cap:'From The New York Times running Sen. Tom Cotton’s op-ed “Send in the Troops” (June 3, 2020) to the resignation of editorial page editor James Bennet (June 7), after staff publicly protested that it endangered Black colleagues.',
+     other:'The Times said the op-ed went through a rushed editing process that fell short of its standards, and Bennet reportedly told staff he had not read it before it ran.',
+     url:'https://www.nbcnews.com/news/us-news/new-york-times-opinion-editor-resigns-amid-fallout-over-op-n1227081',name:'NBC News'}
+  ].map(card).join('');
+  document.getElementById('bizCards').innerHTML=[
+    {fig:'−'+Math.abs(bud.value)+'%',cap:'Anheuser-Busch InBev U.S. revenue, April–June 2023, after the boycott of Bud Light’s promotion with a transgender influencer. The company blamed falling Bud Light volume; Bud Light, No. 1 for more than two decades, fell behind Modelo Especial in June 2023.',
+     other:'A boycott measures customers’ reaction to a marketing choice, not the effect of a law or policy.',row:bud},
+    {fig:'−'+Math.abs(tgt.value)+'%',cap:'Target comparable sales, Q2 2023, its first quarterly sales drop in six years. Executives named the negative reaction to its Pride merchandise among the reasons.',
+     other:'Target said it could not measure the Pride effect, and also blamed inflation, high interest rates and shoppers spending on experiences instead.',row:tgt}
+  ].map(card).join('');
+})();
+</script>
+</body>
+</html>

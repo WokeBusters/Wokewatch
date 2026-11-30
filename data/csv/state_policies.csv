@@ -1,0 +1,52 @@
+state_code,state_name,fips,youth_gender_law,youth_gender_status,higher_ed_dei,higher_ed_dei_measure,higher_ed_dei_year
+AL,Alabama,01,yes,in effect,law,SB 129,2024
+AK,Alaska,02,no,,no,,
+AZ,Arizona,04,yes,surgery only,no,,
+AR,Arkansas,05,yes,enjoined (as of Sep 2026 per KFF),law,HB 1512 (Act 341),2025
+CA,California,06,no,,no,,
+CO,Colorado,08,no,,no,,
+CT,Connecticut,09,no,,no,,
+DE,Delaware,10,no,,no,,
+DC,District of Columbia,11,no,,no,,
+FL,Florida,12,yes,in effect,law,SB 266 / HB 931,2023
+GA,Georgia,13,yes,in effect,no,,
+HI,Hawaii,15,no,,no,,
+ID,Idaho,16,yes,in effect,law,SB 1274,2024
+IL,Illinois,17,no,,no,,
+IN,Indiana,18,yes,in effect,executive order,EO 25-14,2025
+IA,Iowa,19,yes,in effect,law,SF 2435,2024
+KS,Kansas,20,yes,in effect,law,HB 2105,2024
+KY,Kentucky,21,yes,in effect,law,HB 4,2025
+LA,Louisiana,22,yes,in effect,no,,
+ME,Maine,23,no,,no,,
+MD,Maryland,24,no,,no,,
+MA,Massachusetts,25,no,,no,,
+MI,Michigan,26,no,,no,,
+MN,Minnesota,27,no,,no,,
+MS,Mississippi,28,yes,in effect,no,,
+MO,Missouri,29,yes,in effect,no,,
+MT,Montana,30,yes,enjoined (state constitution),no,,
+NE,Nebraska,31,yes,in effect,no,,
+NV,Nevada,32,no,,no,,
+NH,New Hampshire,33,yes,in effect,no,,
+NJ,New Jersey,34,no,,no,,
+NM,New Mexico,35,no,,no,,
+NY,New York,36,no,,no,,
+NC,North Carolina,37,yes,in effect,law,SB 364,2023
+ND,North Dakota,38,yes,in effect,law,SB 2247,2023
+OH,Ohio,39,yes,in effect,law,SB 1,2025
+OK,Oklahoma,40,yes,in effect,no,,
+OR,Oregon,41,no,,no,,
+PA,Pennsylvania,42,no,,no,,
+RI,Rhode Island,44,no,,no,,
+SC,South Carolina,45,yes,in effect,no,,
+SD,South Dakota,46,yes,in effect,law,HB 1012,2023
+TN,Tennessee,47,yes,in effect (upheld in Skrmetti),law,HB 1376 / SB 102,
+TX,Texas,48,yes,in effect,law,SB 17,2023
+UT,Utah,49,yes,in effect,law,HB 261,2024
+VT,Vermont,50,no,,no,,
+VA,Virginia,51,no,,no,,
+WA,Washington,53,no,,no,,
+WV,West Virginia,54,yes,in effect,executive order,EO 3-25,2025
+WI,Wisconsin,55,no,,no,,
+WY,Wyoming,56,yes,in effect,law,HB 147,2025
