@@ -14,7 +14,7 @@
 .hb .t{height:18px;background:#EDEFF2;position:relative}
 .hb .t i{position:absolute;left:0;top:0;bottom:0}
 .hb b{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.hb.low .t i{background:#E0401B} .hb.high .t i{background:#0F6E68} .hb.mid .t i{background:#C5CBD3}
+.hb.low .t i{background:#A8432B} .hb.high .t i{background:#0F6E68} .hb.mid .t i{background:#C5CBD3}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
 .stack{display:flex;height:44px;border:1px solid var(--ink);margin:10px 0 6px}
@@ -25,7 +25,7 @@
 .src{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:10px}
 .src a{color:var(--faint)}
 .why{background:var(--ink);background-image:var(--dots-light);background-size:7px 7px;color:#fff;border-color:var(--ink)!important;border-top-color:var(--hot)!important}
-.why .kicker{color:#FFD21F}
+.why .kicker{color:#D9B95B}
 .atabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid var(--ink);margin:6px 0 16px}
 @media (max-width:600px){.atabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.atabs button{flex:none}}
 .atabs button{background:#fff;border:1px solid var(--line);border-bottom:0;color:var(--ink);font:700 15px var(--display);font-stretch:90%;text-transform:uppercase;letter-spacing:.03em;padding:11px 16px;min-height:46px;cursor:pointer;margin-right:4px;border:2px solid var(--ink);border-bottom:0}
@@ -48,7 +48,7 @@
 .rtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.rtab th{text-align:right;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;padding:3px 4px;border-bottom:2px solid var(--ink)}.rtab th:first-child,.rtab td:first-child{text-align:left}.rtab td{text-align:right;padding:4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rtab tr.me td{color:var(--hot-ink);font-weight:800}
 .roi{border-top-color:var(--hot);display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;align-items:start}
 @media (max-width:900px){.roi{grid-template-columns:1fr}}
-.roi .good{border-left:5px solid #0F6E68;padding:8px 12px;background:#E3F0EE}.roi .bad{border-left:5px solid #E0401B;padding:6px 12px;background:#FCE9E4}
+.roi .good{border-left:5px solid #0F6E68;padding:8px 12px;background:#E3F0EE}.roi .bad{border-left:5px solid #A8432B;padding:6px 12px;background:#FCE9E4}
 .roi .good b,.roi .bad b{display:block;font-family:var(--display);font-stretch:78%;font-size:17px}
 </style>
 </head>
@@ -104,7 +104,7 @@
   }
   var FA=T.faculty, L16=FA[1], L18=FA[0], HE=FA[2], YB=FA[4];
   function ratio(s){ return parseFloat(s); }
-  document.getElementById('faculty').innerHTML='<div class="kicker">Professors’ politics</div><h3>About 11 Democrats for every Republican</h3>'+
+  document.getElementById('faculty').innerHTML='<div class="kicker">Professors’ politics</div><h3>11.5 to 1: one viewpoint at the lectern</h3>'+
     '<p style="font-size:13px;color:var(--muted);margin:0 0 6px">Registered Democrats per Republican:</p>'+
     hbars([['Historians, 40 top universities',ratio(L16.by_field.history)],['Journalism professors',ratio(L16.by_field.journalism_communications)],['Psychologists',ratio(L16.by_field.psychology)],['All five fields, 40 top universities',ratio(L16.dem_rep_ratio)],['51 top liberal arts colleges',ratio(L18.dem_rep_ratio)]],35,function(v){return v+' : 1';},'low')+
     '<p style="font-size:13px;color:var(--muted)">39% of top liberal arts colleges had effectively no Republican professors. Yale, 2025: '+YB.dem_pct+'% of faculty registered Democrats, '+YB.rep_pct+'% Republicans; '+e(YB.departments_with_zero_republicans)+' departments had none.</p>'+
@@ -120,7 +120,7 @@
   document.getElementById('pay').innerHTML='<div class="kicker">Early-career median pay by major</div><h3>Engineers start at about double</h3>'+
     hbars(early,85000,function(v){return '$'+R.fmt(v/1000,1)+'K';},function(x){return x[1]>=70000?'high':'low';})+src(M.pay_source,M.pay_source_name);
   var O=M.roi;
-  document.getElementById('roi').innerHTML='<div><div class="kicker">Is college worth it?</div><h3 style="font-size:22px">College pays. Weak degrees don’t.</h3><p style="font-size:14px;margin:6px 0 0">'+O.bachelors_negative_pct+'% of bachelor’s programs leave students worse off than not going at all. The losses are concentrated in a few fields; the strongest degrees return more than half a million dollars over a career.</p>'+src(O.source,O.source_name+' ('+R.fmt(O.programs,0)+' programs)')+'</div>'+
+  document.getElementById('roi').innerHTML='<div><div class="kicker">Is college worth it?</div><h3 style="font-size:22px">'+O.bachelors_negative_pct+'% of degree programs leave students worse off</h3><p style="font-size:14px;margin:6px 0 0">'+O.bachelors_negative_pct+'% of bachelor’s programs leave students worse off than not going at all. The losses are concentrated in a few fields.</p>'+src(O.source,O.source_name+' ('+R.fmt(O.programs,0)+' programs)')+'</div>'+
     '<div class="good"><span class="kicker" style="color:#0B5F5A">Pays off</span><b>'+e(O.high_fields)+'</b><p style="margin:4px 0 0;font-size:14px">'+e(O.high_roi)+'</p></div>'+
     '<div class="bad"><span class="kicker">Rarely pays off</span><b>'+e(O.low_fields)+'</b><p style="margin:4px 0 0;font-size:14px">'+e(O.low_roi)+'</p></div>';
   R.onGeo(function(g){ geo=g; renderGeo(); });

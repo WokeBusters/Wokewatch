@@ -30,17 +30,17 @@
 .win-body{padding:20px 0 0}
 @media (max-width:600px){.win-bar{flex-direction:column;align-items:stretch}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}}
 
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 @media (max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
-.tile{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--white);border:1px solid var(--line);border-top:5px solid var(--ink);padding:14px 16px 14px;min-height:226px;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.tile{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--ink);padding:20px 20px 18px;min-height:256px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s}
 .tile.hot{border-top-color:var(--hot)}
-.tile:hover{box-shadow:6px 6px 0 var(--hi);border-color:var(--ink);transform:translate(-2px,-2px)}
+.tile:hover{border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .tile .t-k{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-right:64px}
-.tile .t-fig{font-family:var(--display);font-stretch:68%;font-weight:900;font-size:54px;line-height:.95;color:var(--ink);margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tile .t-fig{font-family:var(--display);font-stretch:68%;font-weight:800;font-size:54px;line-height:.95;color:var(--ink);margin-top:16px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .tile.hot .t-fig{color:var(--hot)}
-.tile .t-cap{font-family:var(--serif);font-size:15px;line-height:1.42;color:var(--ink-2);margin-top:8px;min-height:42px}
+.tile .t-cap{font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:12px;min-height:42px}
 .tile .t-viz{margin-top:auto;padding-top:10px;height:56px}
 .tile .t-viz svg{display:block;width:100%;height:46px}
 .tile .t-more{position:absolute;right:12px;top:12px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink);background:var(--marble);padding:1px 6px}
@@ -60,14 +60,14 @@ html,body{overflow-x:clip}
 .scrim{position:fixed;inset:0;background:rgba(12,13,16,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .scrim.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
-.drawer.open{transform:none;box-shadow:-10px 0 0 var(--hi)}
+.drawer.open{transform:none;box-shadow:-1px 0 0 var(--line)}
 .d-head{background:var(--ink);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .d-head .kicker{color:var(--hi)}
 .d-title{font-family:var(--display);font-stretch:78%;font-weight:800;font-size:26px;margin-top:6px;line-height:1.1}
 .d-close{background:none;border:2px solid #fff;color:#fff;width:44px;height:44px;flex:none;cursor:pointer;font-size:22px;line-height:1}
 .d-close:hover{background:var(--hi);border-color:var(--hi);color:var(--ink)}
 .d-body{padding:20px;overflow-y:auto;flex:1}
-.d-fig{font-family:var(--display);font-stretch:68%;font-weight:900;font-size:72px;line-height:.92;color:var(--ink)}
+.d-fig{font-family:var(--display);font-stretch:68%;font-weight:800;font-size:72px;line-height:.92;color:var(--ink);margin-top:8px}
 .d-body p{font-size:16.5px;line-height:1.6;margin:14px 0 0}
 .d-facts{list-style:none;padding:0;margin:18px 0 0;border-top:3px solid var(--ink)}
 .d-facts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -101,7 +101,7 @@ html,body{overflow-x:clip}
       <div class="dash-kicker" id="dashKicker">United States · updated November 2026</div>
       <h1 class="dash-title">Woke Watch: <span>the effects of woke policy</span></h1>
     </div>
-    <p class="dash-sub">What identity-first policies on campus, at work, in medicine, in criminal justice and in the media have produced, measured against the record.</p>
+    <p class="dash-sub">What identity-first policies on campus, at work, in medicine, in criminal justice and in the media have cost real people, measured against the record.</p>
   </div></div>
   <div class="pad"><div class="wrap">
 
@@ -176,8 +176,8 @@ html,body{overflow-x:clip}
   function renderGrid(list){ panel.innerHTML='<div class="grid">'+list.map(tileHTML).join('')+'</div>'; }
   function renderAll(){
     panel.innerHTML='<div class="summary"><h2>What the <em>record</em> shows</h2><div>'+
-      '<p>On campus, one viewpoint dominates the faculty and most students say shouting down a speaker can be acceptable. At work, mandatory diversity training has been followed by fewer, not more, Black women in management. In medicine, the most thorough review found the evidence for transitioning minors remarkably weak.</p>'+
-      '<p>In criminal justice, murder rose 29% in 2020, and voters in California and San Francisco reversed policies they had backed. Trust in the media is at a record low.</p>'+
+      '<p>Professors at 40 leading universities are registered 11.5 to 1 on one side, and 71% of students say shouting down a speaker can be acceptable. Five years after firms made diversity training mandatory, the share of Black women in management fell 9%. Minors have been treated medically on what England’s independent review called “remarkably weak evidence.”</p>'+
+      '<p>21,570 people were murdered in 2020, a 29% rise in one year. Six people, including an 8-year-old, were killed at a Wisconsin parade days after the driver was freed on $1,000 bail. 28% of Americans trust the mass media.</p>'+
       '<p class="note">This summary is our argument. Each tile gives the figure, its source, and the strongest counterpoint we found, so you can judge for yourself.</p></div></div>'+
       '<div class="grid">'+TILES.map(tileHTML).join('')+'</div>';
   }
@@ -188,7 +188,7 @@ html,body{overflow-x:clip}
     campus:{title:'Campus',sub:'Faculty, speech and admissions',render:area('campus')},
     work:{title:'Work & business',sub:'DEI programs, courts and customers',render:area('work')},
     gender:{title:'Gender',sub:'Medicine, minors and women’s sports',render:area('gender')},
-    crime:{title:'Crime',sub:'Bail, prosecutors and the voters’ verdict',render:area('crime')},
+    crime:{title:'Crime',sub:'Murder, bail and release decisions',render:area('crime')},
     media:{title:'Media',sub:'Trust, newsrooms and what gets printed',render:area('media')}
   };
   function setView(v){

@@ -18,8 +18,8 @@
 <main>
   <div class="page-head pad"><div class="wrap">
     <div class="kicker">Media &amp; Business</div>
-    <h1 class="page-title">Newsrooms that stopped looking like their readers, and customers who walked</h1>
-    <p class="lede">Trust in the news, who works in it, what happened when one op-ed crossed the line, and what two of America&rsquo;s biggest brands paid for campaigns their customers rejected. Each card ends with the strongest counterpoint we found.</p>
+    <h1 class="page-title">Trust in the news, who writes it, and two consumer boycotts</h1>
+    <p class="lede">Trust in the news, the range of views in newsrooms, an editor who resigned over an op-ed, and the sales two large brands lost after campaigns their customers rejected. Each card ends with the strongest counterpoint we found.</p>
   </div></div>
 
   <section class="block pad"><div class="wrap">
@@ -48,12 +48,12 @@
   var bud=R.latest('abinbev_us_revenue_change'), tgt=R.latest('target_comp_sales_change');
   document.getElementById('newsCards').innerHTML=[
     {fig:t25.value+'%',cap:'Of Americans trust the mass media a great deal or a fair amount (Gallup, 2025), a record low for the third year running. In 1972 it was '+t72.value+'%. Republicans 8%, independents 27%, Democrats 51%.',
-     viz:R.bars([t72.value,t25.value],['1972','2025'],['#8B95A1','#E0401B'],70,[t72.value+'%',t25.value+'%']),
+     viz:R.bars([t72.value,t25.value],['1972','2025'],['#8B95A1','#A8432B'],70,[t72.value+'%',t25.value+'%']),
      other:'Trust has been falling for five decades and across the spectrum, so newsroom ideology is one cause among several.',row:t25},
-    {fig:jr[3].value+'%',cap:'Of U.S. journalists identify as Republicans (Syracuse Newhouse survey of 1,600 journalists, 2022), down from '+jr[0].value+'% in 1971. 36.4% identify as Democrats and 51.7% as independents.',
-     viz:R.bars(jr.map(function(r){return r.value;}),jr.map(function(r){return r.period;}),['#8B95A1','#8B95A1','#8B95A1','#E0401B'],27,jr.map(function(r){return r.value+'%';})),
+    {fig:jr[3].value+'%',cap:'Of U.S. journalists identify as Republicans (Syracuse Newhouse survey of 1,600 journalists, 2022), down from '+jr[0].value+'% in 1971. 36.4% identify as Democrats and 51.7% as independents. Party identity is a measure of viewpoint range here, not a judgment of either party.',
+     viz:R.bars(jr.map(function(r){return r.value;}),jr.map(function(r){return r.period;}),['#8B95A1','#8B95A1','#8B95A1','#A8432B'],27,jr.map(function(r){return r.value+'%';})),
      other:'Most journalists call themselves independents, and party identity alone does not prove biased coverage.',row:jr[3]},
-    {fig:'4 days',cap:'From The New York Times running Sen. Tom Cotton’s op-ed “Send in the Troops” (June 3, 2020) to the resignation of editorial page editor James Bennet (June 7), after staff publicly protested that it endangered Black colleagues.',
+    {fig:'4 days',cap:'From The New York Times running a U.S. senator’s op-ed, “Send in the Troops” (June 3, 2020), to the resignation of editorial page editor James Bennet (June 7), after staff publicly protested that it endangered Black colleagues.',
      other:'The Times said the op-ed went through a rushed editing process that fell short of its standards, and Bennet reportedly told staff he had not read it before it ran.',
      url:'https://www.nbcnews.com/news/us-news/new-york-times-opinion-editor-resigns-amid-fallout-over-op-n1227081',name:'NBC News'}
   ].map(card).join('');

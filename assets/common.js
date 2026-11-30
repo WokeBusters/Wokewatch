@@ -122,7 +122,7 @@
       else if(mk==='half') m='<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="7" fill="#fff" stroke="#15171C" stroke-width="2.5"/>';
       else if(mk==='ring') m='<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="7" fill="none" stroke="#15171C" stroke-width="2.5" stroke-dasharray="3 2"/>';
       var lab=esc(opts.label?opts.label(code):STATES[code]), sel=(geo===code);
-      return '<g class="st'+(sel?' sel':'')+'" data-st="'+code+'" tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+lab+'"><title>'+lab+'</title><path d="'+path(f)+'" fill="'+fill+'" stroke="'+(sel?'#E0401B':'#fff')+'" stroke-width="'+(sel?3:1)+'"/>'+m+'</g>';
+      return '<g class="st'+(sel?' sel':'')+'" data-st="'+code+'" tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+lab+'"><title>'+lab+'</title><path d="'+path(f)+'" fill="'+fill+'" stroke="'+(sel?'#A8432B':'#fff')+'" stroke-width="'+(sel?3:1)+'"/>'+m+'</g>';
     }).join('');
     el.innerHTML='<div class="map-title">'+esc(opts.title||'United States')+'</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opts.title||'Map of the United States')+'">'+html+'</svg><div class="map-key">'+(opts.legend||'')+(opts.markerLegend||'')+'</div>';
     el.classList.add('geomap');
@@ -130,9 +130,30 @@
     el.onkeydown=function(e){ if((e.key==='Enter'||e.key===' ')){ var t=e.target.closest('[data-st]'); if(t&&opts.onPick){ e.preventDefault(); opts.onPick(t.getAttribute('data-st')); } } };
   }
 
+  /* In Memoriam entries: read at load from the hand-edited data/memoriam.json (one entry per person).
+     If the file can't be fetched (e.g. a page opened straight from disk), the copy built into
+     wokewatch-data.js is used. Calls back with {statement, inclusion_rules, cases}. */
+  var MKEYS={id:'id',name:'name',age:'age',date:'date_of_death',city:'city',state:'state',country:'country',line:'summary',status:'case_status',offender_status:'offender_status',outcome:'outcome',policy:'policy_link',group:'case_group',photo:'photo',photo_permission:'photo_permission',family_contacted:'family_contacted',last_verified:'last_verified',kind:'loss_type',note:'note'};
+  function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function normMemoriam(m){
+    var cases=(m.entries||[]).filter(function(e){ return e&&e.name; }).map(function(e){
+      var c={}; Object.keys(e).forEach(function(k){ if(MKEYS[k]) c[MKEYS[k]]=e[k]; });
+      c.id=c.id||slug(c.name); c.sources=[e.source].concat(e.more_sources||[]).filter(Boolean);
+      return c;
+    });
+    return {statement:m.statement||'', inclusion_rules:m.inclusion_rules||[], cases:cases};
+  }
+  var memP=null;
+  function memoriam(cb){
+    if(!memP) memP=(window.fetch ? fetch('data/memoriam.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(normMemoriam)
+      : Promise.reject()).catch(function(){ return D.memorial||{cases:[]}; });
+    memP.then(cb);
+  }
+
   /* memorial ticker: continuous scroll of names, linking to memorial.html#id */
-  function ticker(el){
-    var cases=((D.memorial&&D.memorial.cases)||[]).filter(function(c){ return (c.loss_type||'killed')==='killed'; });
+  function ticker(el){ memoriam(function(M){ tickerRender(el,M); }); }
+  function tickerRender(el,M){
+    var cases=(M.cases||[]).filter(function(c){ return (c.loss_type||'killed')==='killed'; });
     if(!el||!cases.length) return;
     function item(c){
       var ini=c.name.split(' ').map(function(p){return p[0];}).join('').slice(0,2);
@@ -143,7 +164,7 @@
     var one=cases.map(item).join(''), reps=Math.max(2, Math.ceil(8/cases.length));
     var set=''; for(var i=0;i<reps;i++) set+=one;
     el.className='ticker';
-    el.innerHTML='<div class="ticker-head">Never forget them</div><div class="ticker-track" style="--dur:'+(cases.length*reps*5)+'s">'+set+set.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')+'</div>';
+    el.innerHTML='<div class="ticker-head">In memoriam</div><div class="ticker-track" style="--dur:'+(cases.length*reps*5)+'s">'+set+set.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')+'</div>';
   }
 
   /* opening animation: shown once per browser session */
@@ -171,7 +192,7 @@
   }
 
   /* small SVG charts shared by pages (viewBox 240x46). colors: 'pre' slate, 'post' hazard stripes, or any css color */
-  var FLAGDEF='<defs><pattern id="flagP" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFD21F"/><rect width="5" height="10" fill="#15171C"/></pattern></defs>';
+  var FLAGDEF='<defs><pattern id="flagP" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#D9B95B"/><rect width="5" height="10" fill="#15171C"/></pattern></defs>';
   function paint(c){ return c==='pre'?'#8B95A1':c==='post'?'url(#flagP)':c; }
   function bars(vals, labels, colors, max, valLabels){
     max=max||Math.max.apply(null,vals.map(Math.abs)); var n=vals.length, w=240/n, s='';
@@ -186,5 +207,5 @@
 
   window.WOKEWATCH = {data:D, STATES:STATES, chrome:chrome, region:function(){return region;}, setRegion:setRegion, onRegion:onRegion, onGeo:onGeo, setGeo:setGeo, geo:function(){return geo;},
     latest:latest, rows:rows, row:row, policy:policy, badge:badge, src:src, esc:esc, fmt:fmt,
-    tileMap:tileMap, usMap:usMap, ticker:ticker, intro:intro, bars:bars};
+    tileMap:tileMap, usMap:usMap, ticker:ticker, memoriam:memoriam, intro:intro, bars:bars};
 })();

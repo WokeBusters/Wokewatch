@@ -4,9 +4,11 @@ Inputs  (pipeline/sources/)
   metrics.csv           curated figures, one row per metric/geo/period, each with a source URL
   auto_*.csv            optional extra rows; they replace curated rows with the same metric/geo/period
   state_policies.csv    state-by-state policy status
-  memorial.json         documented cases for the In Memoriam section
   academia.json         campus figures for the Campus page
   regions.json          regions for the region picker (US, Canada, Australia, NZ, EU) and dated policy items
+
+Hand-edited input (data/)
+  memoriam.json         In Memoriam entries, one per person. Read here, never written by this script.
 
 Outputs (data/)
   wokewatch-data.js      what the pages load (works when pages are opened straight from disk)
@@ -25,6 +27,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "sources")
 OUT = os.path.normpath(os.path.join(HERE, "..", "data"))
+MEMORIAM = os.path.join(OUT, "memoriam.json")  # hand-edited; this script only reads it
+# memoriam.json key -> key used in the exported memorial table
+MEMORIAM_KEYS = {"id": "id", "name": "name", "age": "age", "date": "date_of_death", "city": "city", "state": "state",
+                 "country": "country", "line": "summary", "status": "case_status", "offender_status": "offender_status",
+                 "outcome": "outcome", "policy": "policy_link", "group": "case_group", "photo": "photo",
+                 "photo_permission": "photo_permission", "family_contacted": "family_contacted",
+                 "last_verified": "last_verified", "kind": "loss_type", "note": "note"}
 REQUIRED = ["metric_id", "geo", "period", "value", "unit", "label", "source_name", "source_url", "retrieved"]
 
 
@@ -79,6 +88,19 @@ def flatten_case(c):
     return out
 
 
+def load_memoriam():
+    """Read data/memoriam.json and return it in the shape of the exported memorial table."""
+    with open(MEMORIAM, encoding="utf-8") as f:
+        m = json.load(f)
+    cases = []
+    for e in m.get("entries", []):
+        c = {MEMORIAM_KEYS[k]: v for k, v in e.items() if k in MEMORIAM_KEYS}
+        c["sources"] = [u for u in [e.get("source")] + list(e.get("more_sources") or []) if u]
+        cases.append(c)
+    return {"schema_version": 1, "inclusion_rules": m.get("inclusion_rules", []), "cases": cases,
+            "statement": m.get("statement", "")}
+
+
 def write_xlsx(path, tables):
     try:
         from openpyxl import Workbook
@@ -106,8 +128,7 @@ def write_xlsx(path, tables):
 def main():
     metrics, errors = load_metrics()
     policies = read_csv(os.path.join(SRC, "state_policies.csv"))
-    with open(os.path.join(SRC, "memorial.json"), encoding="utf-8") as f:
-        memorial = json.load(f)
+    memorial = load_memoriam()
     with open(os.path.join(SRC, "academia.json"), encoding="utf-8") as f:
         academia = json.load(f)
     with open(os.path.join(SRC, "regions.json"), encoding="utf-8") as f:
@@ -119,6 +140,11 @@ def main():
         if it.get("region") not in codes:
             errors.append(f"regions item {i}: unknown region {it.get('region')}")
     for c in memorial["cases"]:
+        for k in ("name", "date_of_death", "summary"):
+            if not str(c.get(k) or "").strip():
+                errors.append(f"memoriam {c.get('name') or c.get('id')}: missing {k}")
+        if not all(str(u).startswith("http") for u in c.get("sources", [])):
+            errors.append(f"memoriam {c.get('name')}: source must be a link")
         if not c.get("sources"):
             errors.append(f"memorial {c.get('id')}: no sources")
         if c.get("photo") and not c.get("photo_permission"):

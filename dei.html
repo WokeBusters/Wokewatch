@@ -29,7 +29,7 @@
 
   <section class="block pad"><div class="wrap">
     <h2 class="sec">The record</h2>
-    <p class="lede" style="margin:6px 0 16px">Research on diversity programs, Supreme Court rulings, and how states and sports bodies have responded.</p>
+    <p class="lede" style="margin:6px 0 16px">The measured effect of mandatory diversity programs, the court rulings on them, and the rules now in place for minors and women’s sports.</p>
     <div class="cards" id="natCards"></div>
   </div></section>
 
@@ -90,13 +90,13 @@
 (function(){
   var R=window.WOKEWATCH; R.chrome('dei.html');
   var cards=[
-    {fig:'−9%',cap:'Share of Black women in management five years after U.S. firms made diversity training mandatory; Asian-American managers fell 4–5%. Voluntary programs did better (Dobbin & Kalev, 800+ firms)',src:['Harvard Business Review','https://ofew.berkeley.edu/sites/default/files/why_diversity_programs_fail_dobbin_kalev.pdf']},
+    {fig:'−9%',cap:'Share of Black women in management five years after U.S. firms made diversity training mandatory; Asian-American managers fell 4–5% (Dobbin & Kalev, 800+ firms)',src:['Harvard Business Review','https://ofew.berkeley.edu/sites/default/files/why_diversity_programs_fail_dobbin_kalev.pdf']},
     {fig:'6–3',cap:'Students for Fair Admissions v. Harvard / UNC (June 29, 2023): race-conscious college admissions violate the Equal Protection Clause',src:['NAICU','https://naicu.edu/news-events/washington-update/2023/july-7/supreme-court-guts-college-affirmative-action-programs']},
-    {fig:'9–0',cap:'Ames v. Ohio (June 5, 2025): one legal standard for every discrimination claim, including by majority-group employees',src:['Dechert','https://www.dechert.com/knowledge/onpoint/2025/6/supreme-court-unanimously-rejects-heightened-pleading-requiremen.html']},
+    {fig:'9–0',cap:'Ames v. Ohio (June 5, 2025): majority-group employees no longer face a higher bar to bring a discrimination claim',src:['Dechert','https://www.dechert.com/knowledge/onpoint/2025/6/supreme-court-unanimously-rejects-heightened-pleading-requiremen.html']},
     {fig:'6–3',cap:'United States v. Skrmetti (June 18, 2025) upholds Tennessee’s ban on medical transition for minors',src:['KFF','https://www.kff.org/lgbtq/what-are-the-implications-of-the-skrmetti-ruling-for-minors-access-to-gender-affirming-care/']},
     {fig:'27',cap:'States with laws limiting medical transition for minors; 25 in effect',src:['KFF','https://www.kff.org/other/dashboard/gender-affirming-care-policy-tracker/']},
     {fig:'17',cap:'States with anti-DEI measures for public colleges (15 laws, 2 executive orders), May 2025',src:['BestColleges','https://www.bestcolleges.com/news/anti-dei-legislation-tracker/']},
-    {fig:'Feb 6, 2025',cap:'NCAA limits women’s competition to athletes assigned female at birth, for its 500,000+ athletes',src:['NPR','https://www.stlpr.org/npr/2025-02-06/ncaa-bars-transgender-athletes-from-womens-sports-after-trump-order']}
+    {fig:'Feb 6, 2025',cap:'Until this date, women in NCAA sports could face male-born competitors in women’s events. The NCAA rule now limits them to athletes assigned female at birth, for its 500,000+ athletes',src:['NPR','https://www.stlpr.org/npr/2025-02-06/ncaa-bars-transgender-athletes-from-womens-sports-after-trump-order']}
   ];
   document.getElementById('natCards').innerHTML=cards.map(function(c){
     return '<div class="card"><div class="fig">'+c.fig+'</div><div class="cap">'+R.esc(c.cap)+'</div>'+(c.viz||'')+'<div class="src">Source: <a href="'+c.src[1]+'" target="_blank" rel="noopener">'+c.src[0]+'</a></div></div>';

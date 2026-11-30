@@ -79,14 +79,14 @@ body.solo .sc{transform-origin:0 0}
 <script>
 (function(){
   var R=window.WOKEWATCH, T=R.TILES, S=R.SOURCES, esc=R.esc;
-  var SITE='shantanusinhparmar.com/woke-watch';
+  var SITE='wokebusters.github.io/Wokewatch';
   var SIZE={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],link:[1200,630]};
   var NAMES={square:'Square 1:1',portrait:'Portrait 4:5',story:'Story 9:16',link:'Link preview'};
   var EYE='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 16C6 9.8 10.6 6.8 16 6.8S26 9.8 29.5 16C26 22.2 21.4 25.2 16 25.2S6 22.2 2.5 16Z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>';
   var AREA={campus:'Campus',work:'Work',gender:'Gender',crime:'Crime',media:'Media'};
   function srcName(x){ var k=x.src&&x.src[0]; if(!k||!S[k]) return ''; return S[k][0].split(':')[0]; }
   function card(x,f){
-    var hot=/^[−+-]/.test(x.fig)||/RED|E0401B/.test(String(x.viz()).slice(0,400));
+    var hot=/^[−+-]/.test(x.fig)||/RED|A8432B/.test(String(x.viz()).slice(0,400));
     return '<div class="sc '+f+(hot?' hot':'')+'" role="img" aria-label="'+esc(x.k+': '+x.fig+'. '+x.cap)+'">'+
       '<div class="sc-top"><div class="sc-brand">'+EYE+'<span>Woke <span class="b">Watch</span></span></div><div class="sc-k">'+esc(AREA[x.area]||'')+' · '+esc(x.k)+'</div></div>'+
       '<div class="sc-body"><div class="sc-fig">'+esc(x.fig)+'</div><div class="sc-cap">'+esc(x.cap)+'</div><div class="sc-viz">'+x.viz()+'</div></div>'+

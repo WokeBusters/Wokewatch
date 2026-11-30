@@ -2,7 +2,7 @@
 
 The effects of woke policy, by the numbers. A static website (open `index.html` in any browser) built from a small data pipeline. Every figure on the site links to its source.
 
-The site criticises policies and ideas, not groups of people. Each claim comes with "the other side" where a credible counterpoint exists.
+The site criticises policies and ideas, not groups of people, parties or politicians. Each finding leads with its number and its effect on people, and comes with "the other side" where a credible counterpoint exists.
 
 ## Pages
 
@@ -17,11 +17,11 @@ card.html             Share images: each overview tile as a square, portrait, st
 assets/site.css       Shared look (colors, type, cards); see "Look" below
 assets/common.js      Header, nav, region picker, state selector, map, memorial ticker
 assets/tiles.js       The overview findings, shared by index.html and card.html
-data/                 GENERATED: do not edit by hand
+data/memoriam.json    HAND-EDITED: In Memoriam entries, one per person (see below)
+data/                 everything else here is GENERATED: do not edit by hand
 pipeline/
   sources/metrics.csv          figures, one row each, every row with a source link
   sources/state_policies.csv   US state-by-state policy status
-  sources/memorial.json        documented cases and the rules for adding one
   sources/academia.json        campus figures
   sources/regions.json         regions for the region picker and their dated policy items
   build.py                     validates everything and writes data/
@@ -30,7 +30,7 @@ pipeline/
 
 ## Look
 
-Ink black, signal vermilion (`--hot`), deep teal (`--teal`) and highlighter yellow (`--hi`, for emphasis only, never for data) on white and a cool marble grey. Archivo (condensed) for headlines and figures, Source Serif 4 for reading text, IBM Plex Mono for labels, sources and chart text. All tokens are at the top of `assets/site.css`.
+Ink black, muted brick red (`--hot`), deep teal (`--teal`) and muted gold (`--hi`, for emphasis only, never for data) on white and a cool marble grey. Archivo (condensed) for headlines and figures, Source Serif 4 for reading text, IBM Plex Mono for labels, sources and chart text. All tokens are at the top of `assets/site.css`.
 
 ## Share images
 
@@ -61,9 +61,11 @@ Add a row to `pipeline/sources/metrics.csv`:
 `metric_id, geo, period, value, unit, label, source_name, source_url, retrieved, notes`.
 `geo` is `US`, a two-letter state code, or a region code from above.
 
-## Adding a memorial case
+## Adding or removing an In Memoriam entry
 
-Add an entry to `pipeline/sources/memorial.json` that meets the inclusion rules in that file (confirmed death or injury, sourced claims, accused people described as charged until convicted, photos only with family permission), then run `build.py`. It rejects entries with no sources or a photo without permission.
+Edit `data/memoriam.json` directly (GitHub's web editor is fine). Each person is one entry in `entries` with at least `name`, `date`, `line` and `source`; the notes at the top of the file list the optional fields. Follow the inclusion rules in the same file (confirmed death or injury, sourced claims, accused people described as charged until convicted, photos only with family permission).
+
+The In Memoriam page, the name ticker and the Crime page read this file when they load, so a change shows as soon as it is committed. `build.py` only reads it (to copy it into the downloads) and never writes it; it rejects entries with no name, date, line or source link, or a photo without permission.
 
 ## Outputs
 

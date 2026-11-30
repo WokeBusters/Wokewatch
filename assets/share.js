@@ -6,7 +6,7 @@
    or copies the caption and link. */
 (function(){
   var R=window.WOKEWATCH; if(!R) return;
-  var SITE='shantanusinhparmar.com/woke-watch', URL='https://'+SITE+'/';
+  var SITE='wokebusters.github.io/Wokewatch', URL='https://'+SITE+'/';
   var built='';
   try{ built=(R.data.manifest.built||'').slice(0,10).replace(/-/g,''); }catch(e){}
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }

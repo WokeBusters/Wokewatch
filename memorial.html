@@ -57,7 +57,8 @@
 (function(){
   var R=window.WOKEWATCH; R.chrome('memorial.html');
   R.ticker(document.getElementById('ticker'));
-  var M=R.data.memorial;
+  /* entries come from data/memoriam.json, edited by hand */
+  R.memoriam(function(M){
   document.getElementById('statement').textContent=M.statement||'';
   document.getElementById('rules').innerHTML=M.inclusion_rules.map(function(r){ return '<li>'+R.esc(r)+'</li>'; }).join('');
   function fmtDate(d){ if(!d) return ''; var p=d.split('-'); var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -84,6 +85,7 @@
     if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
   }
   R.onGeo(render);
+  });
 })();
 </script>
 </body>
