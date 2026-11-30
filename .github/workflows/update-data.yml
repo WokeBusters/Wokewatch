@@ -1,0 +1,64 @@
+name: Update data
+
+# Rebuilds data/ from pipeline/ once a day, when pipeline/ changes on main, or by hand.
+# data/memoriam.json is edited by hand: this workflow reads it but never writes or commits it.
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Fetch sources
+        run: |
+          if [ -f pipeline/fetch.py ]; then
+            python pipeline/fetch.py
+          else
+            echo "pipeline/fetch.py not found; building from the curated sources only."
+          fi
+
+      - name: Build data
+        run: python pipeline/build.py
+
+      - name: Check that data/memoriam.json was not changed
+        run: git diff --quiet HEAD -- data/memoriam.json
+
+      - name: Commit changed data
+        run: |
+          # build.py stamps a new build time on every run; only commit when the data itself changed.
+          if git diff --quiet HEAD -- data/csv data/json ':!data/json/manifest.json' && \
+             [ -z "$(git ls-files --others --exclude-standard -- pipeline/sources data/csv data/json)" ] && \
+             git diff --quiet HEAD -- pipeline/sources; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ ':!data/memoriam.json'
+          if ls pipeline/sources/auto_*.csv >/dev/null 2>&1; then git add pipeline/sources/auto_*.csv; fi
+          git commit -m "Update data"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,0 +1,60 @@
+name: Render share images
+
+# Draws every overview finding from card.html as share/<tile>-<format>.jpg.
+# Runs after each data build, when the cards, styles or data change on main, or by hand.
+# Commits only share/.
+
+on:
+  workflow_run:
+    workflows: ["Update data"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "card.html"
+      - "assets/**"
+      - "data/wokewatch-data.js"
+      - "pipeline/render/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-cards
+  cancel-in-progress: true
+
+jobs:
+  render:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Render share images
+        run: node pipeline/render/render-cards.mjs
+
+      - name: Commit changed images
+        run: |
+          if [ -z "$(git status --porcelain -- share)" ]; then
+            echo "No image changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add share/
+          git commit -m "Render share images"
+          git pull --rebase origin main
+          git push origin HEAD:main
