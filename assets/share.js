@@ -10,7 +10,7 @@
   var built='';
   try{ built=(R.data.manifest.built||'').slice(0,10).replace(/-/g,''); }catch(e){}
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function tile(id){ return (R.TILES||[]).filter(function(t){return t.id===id;})[0]; }
+  function tile(id){ return (R.SHARE_ITEMS||R.TILES||[]).filter(function(t){return t.id===id;})[0]; }
   function srcName(x){ var S=R.SOURCES||{}, k=x.src&&x.src[0]; return (k&&S[k])?S[k][0].split(':')[0]:''; }
   function caption(x){
     var s=srcName(x);
@@ -29,7 +29,9 @@
     '.share-btn:hover,.share-btn:focus-visible{background:var(--hi)}'+
     '.share-btn svg{width:18px;height:18px}'+
     '.share-btn[aria-busy="true"]{opacity:.5}'+
-    '.share-btn .sb-tip{position:absolute;right:0;bottom:calc(100% + 6px);background:var(--ink);color:#fff;font:600 11.5px var(--mono);white-space:nowrap;padding:4px 8px;pointer-events:none}';
+    '.share-btn .sb-tip{position:absolute;right:0;bottom:calc(100% + 6px);background:var(--ink);color:#fff;font:600 11.5px var(--mono);white-space:nowrap;padding:4px 8px;pointer-events:none}'+
+    '.has-share{position:relative;padding-bottom:58px!important}'+
+    '.share-btn.corner{position:absolute;right:10px;bottom:10px;z-index:1}';
   document.head.appendChild(st);
   var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
 
@@ -62,6 +64,23 @@
     var t=x||tile(id), name=t?t.k:'';
     return '<button type="button" class="share-btn" data-share="'+esc(id)+'" aria-label="Share '+esc(name)+'" title="Share">'+ICON+'</button>';
   };
+  /* Any element marked data-share-card="<finding id>" gets the same small bottom-right share button.
+     Pages re-render some cards, so new or rebuilt cards are picked up as they appear. */
+  function attach(){
+    var els=document.querySelectorAll('[data-share-card]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i], id=el.getAttribute('data-share-card'), has=false;
+      for(var c=el.firstElementChild;c;c=c.nextElementSibling){ if(c.classList.contains('corner')){ has=true; break; } }
+      if(has||!tile(id)) continue;
+      el.classList.add('has-share');
+      el.insertAdjacentHTML('beforeend',R.shareButton(id).replace('class="share-btn"','class="share-btn corner"'));
+    }
+  }
+  var pending=false;
+  function schedule(){ if(pending) return; pending=true; setTimeout(function(){ pending=false; attach(); },0); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',attach); else attach();
+  if(window.MutationObserver) new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
+
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-share]'); if(!b) return;
     e.preventDefault(); e.stopPropagation();

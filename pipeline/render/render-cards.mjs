@@ -1,4 +1,4 @@
-// Renders every overview finding as share images (share/<id>-<format>.jpg) from card.html.
+// Renders every finding with a share button (overview tiles and section-page cards) as share images (share/<id>-<format>.jpg) from card.html.
 // Run from the repo root: node pipeline/render/render-cards.mjs  (needs the playwright package and Chromium).
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
@@ -20,7 +20,7 @@ const SIZE = { story:[1080,1920], portrait:[1080,1350], square:[1080,1080], link
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 await page.goto(BASE + 'card.html', { waitUntil: 'networkidle' });
-const tiles = await page.evaluate(() => window.WOKEWATCH.TILES.map(t => ({ id: t.id, k: t.k })));
+const tiles = await page.evaluate(() => (window.WOKEWATCH.SHARE_ITEMS || window.WOKEWATCH.TILES).map(t => ({ id: t.id, k: t.k })));
 const ids = tiles.map(t => t.id);
 await mkdir(join(ROOT, 'share'), { recursive: true });
 const made = [];
@@ -30,6 +30,8 @@ for (const [fmt, [w, h]] of Object.entries(SIZE)) {
     // A fresh query string makes every card a full page load (a hash change alone would not re-render).
     await p.goto(BASE + 'card.html?r=' + id + '-' + fmt + '#' + id + '-' + fmt, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
+    // card.html fits the figure and caption to the card once fonts are in, then marks the page ready
+    await p.waitForSelector('body[data-ready]', { timeout: 15000 });
     const el = await p.$('.sc.' + fmt);
     if (!el) throw new Error('no card for ' + id + '-' + fmt);
     const label = await el.getAttribute('aria-label');

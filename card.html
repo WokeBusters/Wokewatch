@@ -24,9 +24,9 @@ body{background:var(--marble)}
 .sc-brand .b{background:var(--hi);color:var(--ink);padding:0 .1em}
 .sc-brand svg{width:56px;height:56px;color:var(--hi)}
 .sc-k{font-family:var(--mono);font-weight:600;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--hi)}
-.sc-body{flex:1;display:flex;flex-direction:column;padding:56px 64px 40px;background-image:var(--dots);background-size:12px 12px;background-position:0 0}
+.sc-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:56px 64px 40px;background-image:var(--dots);background-size:12px 12px;background-position:0 0}
 .sc-body>*{background:var(--white)}
-.sc-fig{align-self:flex-start;font-family:var(--display);font-stretch:66%;font-weight:900;font-size:280px;line-height:.86;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--ink);padding:10px 14px 0 0}
+.sc-fig{align-self:flex-start;max-width:100%;font-family:var(--display);font-stretch:66%;font-weight:900;font-size:280px;line-height:.86;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--ink);padding:10px 14px 0 0}
 .sc.hot .sc-fig{color:var(--hot)}
 .sc-cap{font-size:46px;line-height:1.28;color:var(--ink);max-width:920px;margin-top:22px;padding:4px 10px 6px 0}
 .sc-viz{margin-top:auto;padding:24px 0 6px}
@@ -45,7 +45,8 @@ body{background:var(--marble)}
 .sc.link .sc-brand svg{width:40px;height:40px}
 .sc.link .sc-k{font-size:20px}
 .sc.link .sc-body{flex-direction:row;align-items:center;gap:40px;padding:30px 44px}
-.sc.link .sc-fig{font-size:190px;flex:none;max-width:560px}
+.sc.link .sc-fig{font-size:190px;flex:0 1 auto;max-width:560px;min-width:0}
+.sc.link .sc-cap{flex:1 1 0;min-width:0}
 .sc.link .sc-cap{font-size:36px;margin:0}
 .sc.link .sc-viz{display:none}
 .sc.link .sc-foot{padding:16px 44px 22px;font-size:18px}
@@ -75,10 +76,11 @@ body.solo .sc{transform-origin:0 0}
 <div id="root"></div>
 <script src="data/wokewatch-data.js"></script>
 <script src="assets/common.js?v=3"></script>
-<script src="assets/tiles.js?v=3"></script>
+<script src="assets/tiles.js?v=4"></script>
+<script src="assets/findings.js?v=1"></script>
 <script>
 (function(){
-  var R=window.WOKEWATCH, T=R.TILES, S=R.SOURCES, esc=R.esc;
+  var R=window.WOKEWATCH, T=R.SHARE_ITEMS||R.TILES, S=R.SOURCES, esc=R.esc;
   var SITE='wokebusters.github.io/Wokewatch';
   var SIZE={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],link:[1200,630]};
   var NAMES={square:'Square 1:1',portrait:'Portrait 4:5',story:'Story 9:16',link:'Link preview'};
@@ -86,13 +88,28 @@ body.solo .sc{transform-origin:0 0}
   var AREA={campus:'Campus',work:'Work',gender:'Gender',crime:'Crime',media:'Media'};
   function srcName(x){ var k=x.src&&x.src[0]; if(!k||!S[k]) return ''; return S[k][0].split(':')[0]; }
   function card(x,f){
-    var hot=/^[−+-]/.test(x.fig)||/RED|A8432B/.test(String(x.viz()).slice(0,400));
+    var viz=x.viz?x.viz():'';
+    var hot=/^[−+-]/.test(x.fig)||/A8432B/.test(String(viz).slice(0,400));
     return '<div class="sc '+f+(hot?' hot':'')+'" role="img" aria-label="'+esc(x.k+': '+x.fig+'. '+x.cap)+'">'+
       '<div class="sc-top"><div class="sc-brand">'+EYE+'<span>Woke <span class="b">Watch</span></span></div><div class="sc-k">'+esc(AREA[x.area]||'')+' · '+esc(x.k)+'</div></div>'+
-      '<div class="sc-body"><div class="sc-fig">'+esc(x.fig)+'</div><div class="sc-cap">'+esc(x.cap)+'</div><div class="sc-viz">'+x.viz()+'</div></div>'+
+      '<div class="sc-body"><div class="sc-fig">'+esc(x.fig)+'</div><div class="sc-cap">'+esc(x.cap)+'</div>'+(viz?'<div class="sc-viz">'+viz+'</div>':'')+'</div>'+
       '<div class="sc-foot"><span><b>Source:</b> '+esc(srcName(x))+'</span><span class="sc-url">'+SITE+'</span></div>'+
       '<div class="sc-tape"></div></div>';
   }
+  /* Shrink the figure until no word sticks out of its box ("500,000+" beside a caption, long text figures),
+     then shrink the caption, then the figure again, until the card body holds everything. */
+  function fitText(el){
+    var fig=el.querySelector('.sc-fig'), cap=el.querySelector('.sc-cap'), body=el.querySelector('.sc-body');
+    if(!fig||!cap||!body) return;
+    var fs=parseFloat(getComputedStyle(fig).fontSize), cs=parseFloat(getComputedStyle(cap).fontSize), minCap=cs*0.62;
+    for(var i=0;i<120;i++){
+      var wide=fig.scrollWidth>fig.clientWidth+1, tall=body.scrollHeight>body.clientHeight+1;
+      if(!wide&&!tall) break;
+      if(wide||cs<=minCap){ fs*=0.95; fig.style.fontSize=fs.toFixed(1)+'px'; }
+      else { cs=Math.max(minCap,cs-2); cap.style.fontSize=cs+'px'; }
+    }
+  }
+  function whenFonts(fn){ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ requestAnimationFrame(fn); }); }
   var root=document.getElementById('root');
   var h=(location.hash||'').replace('#',''), m=h.match(/^(.+)-(square|portrait|story|link)$/);
   var byId={}; T.forEach(function(x){ byId[x.id]=x; });
@@ -102,6 +119,7 @@ body.solo .sc{transform-origin:0 0}
     var el=root.firstChild, w=SIZE[m[2]][0];
     function fit(){ var k=Math.min(1,window.innerWidth/w); el.style.transform=k<1?'scale('+k+')':''; }
     fit(); window.addEventListener('resize',fit);
+    whenFonts(function(){ fitText(el); document.body.setAttribute('data-ready','1'); });
     return;
   }
   var cur='portrait';
@@ -114,6 +132,7 @@ body.solo .sc{transform-origin:0 0}
         return '<div class="thumb"><div class="frame">'+card(x,cur)+'</div><div class="thumb-row"><a href="#'+x.id+'-'+cur+'" target="_blank" rel="noopener">'+esc(x.k)+' · '+sz[0]+'×'+sz[1]+'</a>'+'</div></div>';
       }).join('')+'</div></div></div>';
     root.querySelectorAll('.fmt button').forEach(function(b){ b.onclick=function(){ cur=b.getAttribute('data-f'); gallery(); }; });
+    whenFonts(function(){ root.querySelectorAll('.sc').forEach(fitText); });
   }
   gallery();
   window.addEventListener('hashchange',function(){ location.reload(); });

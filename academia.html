@@ -65,19 +65,22 @@
     <div class="tpanel" data-p="culture">
       <div class="tgrid">
         <div class="panel why" id="indocNote"></div>
-        <div class="panel" id="faculty"></div>
-        <div class="panel" id="speech"></div>
-        <div class="panel" id="classRace"></div>
-        <div class="panel" id="degrees"></div>
-        <div class="panel" id="pay"></div>
+        <div class="panel" id="faculty" data-share-card="faculty"></div>
+        <div class="panel" id="speech" data-share-card="speech"></div>
+        <div class="panel" id="classRace" data-share-card="sffa"></div>
+        <div class="panel" id="degrees" data-share-card="degrees"></div>
+        <div class="panel" id="pay" data-share-card="pay"></div>
       </div>
-      <div class="panel roi" id="roi" style="margin-top:14px"></div>
+      <div class="panel roi" id="roi" data-share-card="roi" style="margin-top:14px"></div>
     </div>
   </div></section>
 </main>
 <div id="chrome-bottom"></div>
 <script src="data/wokewatch-data.js"></script>
 <script src="assets/common.js?v=3"></script>
+<script src="assets/tiles.js?v=4"></script>
+<script src="assets/findings.js?v=1"></script>
+<script src="assets/share.js?v=5"></script>
 <script>
 (function(){
   var R=window.WOKEWATCH; R.chrome('academia.html'); var A=R.data.academia, e=R.esc;

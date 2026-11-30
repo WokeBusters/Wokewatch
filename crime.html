@@ -65,21 +65,24 @@
 <div id="chrome-bottom"></div>
 <script src="data/wokewatch-data.js"></script>
 <script src="assets/common.js?v=3"></script>
+<script src="assets/tiles.js?v=4"></script>
+<script src="assets/findings.js?v=1"></script>
+<script src="assets/share.js?v=5"></script>
 <script>
 (function(){
   var R=window.WOKEWATCH; R.chrome('crime.html');
-  function card(c){ return '<div class="card'+(c.hl?' hl':'')+'"><div class="fig">'+R.esc(c.fig)+'</div><div class="cap">'+R.esc(c.cap)+'</div>'+(c.viz||'')+'<div class="src">Source: '+(c.row?R.src(c.row):'<a href="'+R.esc(c.url)+'" target="_blank" rel="noopener">'+R.esc(c.name)+'</a>')+'</div></div>'; }
+  function card(c){ return '<div class="card'+(c.hl?' hl':'')+'" data-share-card="'+c.share+'"><div class="fig">'+R.esc(c.fig)+'</div><div class="cap">'+R.esc(c.cap)+'</div>'+(c.viz||'')+'<div class="src">Source: '+(c.row?R.src(c.row):'<a href="'+R.esc(c.url)+'" target="_blank" rel="noopener">'+R.esc(c.name)+'</a>')+'</div></div>'; }
   var m19=R.row('murders','US','2019'), m20=R.row('murders','US','2020'), mc=R.row('murder_change','US','2020'), m24=R.row('murder_change','US','2024');
   document.getElementById('spikeCards').innerHTML=[
-    {fig:'+'+mc.value+'%',cap:'Murders in 2020 vs 2019, the largest single-year increase since at least 1905',viz:R.bars([m19.value,m20.value],['2019','2020'],['#8B95A1','#A8432B'],23000,[R.fmt(m19.value,0),R.fmt(m20.value,0)]),row:mc},
-    {fig:R.fmt(m20.value,0),cap:'People murdered in 2020, against '+R.fmt(m19.value,0)+' in 2019 (FBI)',row:m20},
-    {fig:'−'+Math.abs(m24.value)+'%',cap:'Change in murders nationally in 2024 (FBI). Researchers also tie the 2020 spike to the pandemic and record gun sales.',row:m24}
+    {share:'murder2020',fig:'+'+mc.value+'%',cap:'Murders in 2020 vs 2019, the largest single-year increase since at least 1905',viz:R.bars([m19.value,m20.value],['2019','2020'],['#8B95A1','#A8432B'],23000,[R.fmt(m19.value,0),R.fmt(m20.value,0)]),row:mc},
+    {share:'murder2020',fig:R.fmt(m20.value,0),cap:'People murdered in 2020, against '+R.fmt(m19.value,0)+' in 2019 (FBI)',row:m20},
+    {share:'murder2024',fig:'−'+Math.abs(m24.value)+'%',cap:'Change in murders nationally in 2024 (FBI). Researchers also tie the 2020 spike to the pandemic and record gun sales.',row:m24}
   ].map(card).join('');
   var p36=R.latest('ca_prop36_yes','CA'), sb=R.latest('sf_boudin_recall_yes','CA');
   document.getElementById('voteCards').innerHTML=[
-    {fig:p36.value+'%',cap:'Of California voters approved Prop 36 (Nov 2024), making repeat theft a felony again and rolling back much of 2014’s Prop 47, which had raised the felony theft line to $950',row:p36,hl:R.geo()==='CA'},
-    {fig:sb.value.toFixed(0)+'%',cap:'Of San Francisco voters recalled District Attorney Chesa Boudin (June 7, 2022), 122,588 to 100,177',row:sb,hl:R.geo()==='CA'},
-    {fig:'HB 307',cap:'Iryna Zarutska, 23, was stabbed to death on a Charlotte light-rail train in August 2025. The man charged had prior convictions and had been released before. Iryna’s Law, North Carolina (signed Oct 3, 2025), limits pretrial release for violent and repeat offenders',url:'https://www.carolinajournal.com/1-year-later-the-lasting-impact-of-iryna-zarutskas-murder/',name:'Carolina Journal',hl:R.geo()==='NC'}
+    {share:'prop36',fig:p36.value+'%',cap:'Of California voters approved Prop 36 (Nov 2024), making repeat theft a felony again and rolling back much of 2014’s Prop 47, which had raised the felony theft line to $950',row:p36,hl:R.geo()==='CA'},
+    {share:'boudin',fig:sb.value.toFixed(0)+'%',cap:'Of San Francisco voters recalled District Attorney Chesa Boudin (June 7, 2022), 122,588 to 100,177',row:sb,hl:R.geo()==='CA'},
+    {share:'hb307',fig:'HB 307',cap:'Iryna Zarutska, 23, was stabbed to death on a Charlotte light-rail train in August 2025. The man charged had prior convictions and had been released before. Iryna’s Law, North Carolina (signed Oct 3, 2025), limits pretrial release for violent and repeat offenders',url:'https://www.carolinajournal.com/1-year-later-the-lasting-impact-of-iryna-zarutskas-murder/',name:'Carolina Journal',hl:R.geo()==='NC'}
   ].map(card).join('');
   var cats=[['homicide_change_cities','Homicide'],['gun_assault_change_cities','Gun assault'],['robbery_change_cities','Robbery'],['carjacking_change_cities','Carjacking'],['car_theft_change_cities','Car theft'],['sexual_assault_change_cities','Sexual assault']];
   var ccj=R.latest('homicide_change_cities');
